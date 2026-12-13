@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif;
+       background: #f6f6f4; color: #222; }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+         background: #fff; border-bottom: 1px solid #e3e3de; }
+header h1 { font-size: 18px; margin: 0; flex: 1; }
+.budget { font-size: 12px; color: #666; }
+button { cursor: pointer; border: 1px solid #ccc; background: #fff;
+         border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+button.active { background: #222; color: #fff; border-color: #222; }
+#login-view { max-width: 360px; margin: 80px auto; text-align: center; }
+.error { color: #c0392b; }
+main { max-width: 760px; margin: 0 auto; padding: 12px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+#feed { display: flex; flex-direction: column; gap: 10px;
+        min-height: 300px; padding-bottom: 16px; }
+.bubble { max-width: 82%; padding: 10px 14px; border-radius: 16px;
+          line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.bubble .who { display: block; font-size: 11px; font-weight: 700;
+               margin-bottom: 4px; opacity: .65; }
+.bubble.web { align-self: flex-end; background: #fee500; }
+.bubble.muse { align-self: flex-start; background: #e6def7; }
+.bubble.gpt { align-self: flex-start; background: #d9f2e2; }
+.bubble.pickle { align-self: flex-start; background: #d3f4ee; }
+.bubble.pending { opacity: .55; font-style: italic; }
+.bubble.blocked { background: #eee; color: #666; }
+.composer { position: sticky; bottom: 0; background: #f6f6f4;
+            padding: 10px 0; border-top: 1px solid #e3e3de; }
+.row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px;
+       flex-wrap: wrap; }
+textarea, input[type=text], select { font-size: 15px; padding: 10px;
+  border: 1px solid #ccc; border-radius: 8px; }
+textarea { flex: 1; resize: vertical; min-width: 0; }
+#direct-message { flex: 1; min-width: 0; }
+.pill { border-radius: 999px; padding: 6px 12px; }
+.hint { color: #666; font-size: 13px; }
+@media (max-width: 430px) {
+  .bubble { max-width: 92%; }
+  header h1 { font-size: 16px; }
+  .budget { display: none; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 회의실</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <h1>AI 회의실</h1>
+  <span id="budget" class="budget"></span>
+  <button id="logout" hidden>로그아웃</button>
+</header>
+
+<section id="login-view">
+  <p>허용된 Google 계정으로 로그인하세요.</p>
+  <div id="google-btn"></div>
+  <p id="login-error" class="error"></p>
+</section>
+
+<main id="app-view" hidden>
+  <nav class="tabs">
+    <button id="tab-chat" class="active">에이전트 채팅</button>
+    <button id="tab-direct">비서실 지시</button>
+  </nav>
+
+  <section id="panel-chat">
+    <div id="feed"></div>
+    <div class="composer">
+      <div class="row">
+        <button id="mode-meeting" class="pill active">자동 회의</button>
+        <button id="mode-single" class="pill">1회 질문</button>
+        <span id="turn-pills">
+          <button class="pill turn" data-turns="3">3턴</button>
+          <button class="pill turn active" data-turns="6">6턴</button>
+          <button class="pill turn" data-turns="9">9턴</button>
+        </span>
+        <select id="single-target" hidden>
+          <option value="muse">뮤즈</option>
+          <option value="gpt">지피티</option>
+          <option value="pickle">피클</option>
+        </select>
+      </div>
+      <div class="row">
+        <textarea id="message" rows="2"
+          placeholder="회의 주제나 질문을 입력하세요"></textarea>
+        <button id="send">보내기</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-direct" hidden>
+    <p class="hint">특정 AI에게 1회만 묻습니다. 답변은 에이전트 채팅 탭에 나타납니다.</p>
+    <div class="row">
+      <select id="direct-target">
+        <option value="muse">뮤즈</option>
+        <option value="gpt">지피티</option>
+        <option value="pickle">피클</option>
+      </select>
+      <input id="direct-message" type="text" placeholder="지시 내용">
+      <button id="direct-send">지시</button>
+    </div>
+    <p id="direct-status" class="hint"></p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
